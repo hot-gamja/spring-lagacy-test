@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper   PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="chapter10.UserMapper">
+
+	<insert id="insert" parameterType="chapter10.UserVO" >
+		INSERT INTO user (
+			id, password, gender, age, birth, profile_org, profile_real,
+			introduce, local, registdate
+		) VALUES (
+			#{id}, MD5(#{password}), #{gender}, #{age}, #{birth}, #{profile_org}, #{profile_real},
+			#{introduce}, #{local}, NOW()
+		)
+		<selectKey keyProperty="userno" order="AFTER" resultType="int">
+			SELECT LAST_INSERT_ID()
+		</selectKey>
+	</insert>
+	
+	<insert id="insertHobby" parameterType="map">
+		INSERT INTO hobby (
+			userno, name
+		) VALUES (
+			#{userno}, #{name}
+		)
+	</insert>
+	
+	<select id="userList" resultType="chapter10.UserVO">
+		SELECT * FROM user ORDER BY userno DESC
+	</select>
+	
+	<select id="login" parameterType="chapter10.UserVO" resultType="chapter10.UserVO">
+		SELECT * FROM user WHERE id=#{id} AND password=MD5(#{password})
+	</select>
+</mapper>
+
+
+
+
+
+
+
